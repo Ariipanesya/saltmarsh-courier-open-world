@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Courier — Open World Delivery</title>
+<style>
+  html,body{margin:0;padding:0;background:#0b2e3f;height:100%;overflow:hidden;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  #wrap{display:flex;align-items:center;justify-content:center;height:100vh}
+  canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;display:block;cursor:pointer}
+</style>
+</head>
+<body>
+<!-- Desktop keyboard + mouse: WASD walk, E ride/talk, M map. -->
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"
+    aria-label="Saltmarsh Courier open world game"></canvas>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
