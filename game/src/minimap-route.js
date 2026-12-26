@@ -68,7 +68,7 @@ export function drawFullMap(ctx, W, H, player, route, target, questLabel){
   ctx.fillStyle='#06202e'; ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#fff'; ctx.font='bold 34px system-ui'; ctx.textAlign='left';
   ctx.fillText('MAP OF SALTMARSH ISLE', 36, 52);
-  ctx.font='bold 19px system-ui'; ctx.fillStyle='#ffd23f';
+  ctx.font='bold 21px system-ui'; ctx.fillStyle='#ffd23f';
   ctx.fillText(questLabel, 36, 84);
   const x=60,y=105,w=W-320,h=H-150;
   const {sx,sy} = islandShape(ctx,x,y,w,h);
@@ -110,20 +110,48 @@ export function drawFullMap(ctx, W, H, player, route, target, questLabel){
   ctx.restore();
 }
 
-// Compass heading follows the courier, gold marks the facing point.
-export function drawCompass(ctx, cx, y, heading){
+// Compass tape: scrolling degree ticks, cardinal labels, and a gold
+// diamond on the tape at the quest target bearing. heading/bearing are
+// radians with 0 = north, PI/2 = east.
+export function drawCompass(ctx, cx, y, heading, bearing){
   const dirs=['N','NE','E','SE','S','SW','W','NW'];
+  const W2=170, pxPerDeg=(W2*2)/150; // tape shows heading +/- 75 degrees
+  const headDeg=((heading*180/Math.PI)%360+360)%360;
   ctx.save();
-  ctx.fillStyle='rgba(8,38,52,0.88)';
-  roundRect(ctx,cx-150,y,300,34,12); ctx.fill();
-  ctx.font='bold 17px system-ui'; ctx.textAlign='center';
-  for(let i=-2;i<=2;i++){
-    const idx=((Math.round(heading/(Math.PI/4))+i)%8+8)%8;
-    ctx.fillStyle=i===0?'#ffd23f':'#cfe8f2';
-    ctx.fillText(dirs[idx],cx+i*58,y+23);
+  ctx.fillStyle='rgba(8,38,52,0.92)';
+  roundRect(ctx,cx-W2,y,W2*2,48,12); ctx.fill();
+  ctx.strokeStyle='#ffd23f'; ctx.lineWidth=2; ctx.stroke();
+  ctx.textAlign='center';
+  // ticks every 15 degrees, cardinal label every 45
+  const first=Math.ceil((headDeg-75)/15)*15;
+  for(let d=first; d<=headDeg+75; d+=15){
+    const x=cx+(d-headDeg)*pxPerDeg;
+    const norm=((d%360)+360)%360;
+    if(norm%45===0){
+      ctx.fillStyle=norm===0?'#ff8a5c':'#fff';
+      ctx.font='bold 21px system-ui';
+      ctx.fillText(dirs[norm/45],x,y+24);
+      ctx.fillStyle='#8fb6c6';
+      ctx.fillRect(x-1,y+30,2,12);
+    } else {
+      ctx.fillStyle='#8fb6c6';
+      ctx.fillRect(x-1,y+34,2,8);
+    }
   }
+  // quest target bearing marker, clamped to the tape edge
+  if(bearing!==null && bearing!==undefined){
+    let rel=((bearing-heading)*180/Math.PI+540)%360-180;
+    const clamped=Math.max(-72,Math.min(72,rel));
+    const x=cx+clamped*pxPerDeg;
+    ctx.fillStyle='#ffd23f';
+    ctx.beginPath();
+    ctx.moveTo(x,y+27); ctx.lineTo(x+8,y+36); ctx.lineTo(x,y+45); ctx.lineTo(x-8,y+36);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#8a5a00'; ctx.lineWidth=2; ctx.stroke();
+  }
+  // centre caret = current heading
   ctx.fillStyle='#ffd23f';
-  ctx.beginPath(); ctx.moveTo(cx-7,y+34); ctx.lineTo(cx+7,y+34); ctx.lineTo(cx,y+44); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx-8,y+48); ctx.lineTo(cx+8,y+48); ctx.lineTo(cx,y+58); ctx.fill();
   ctx.restore();
 }
 

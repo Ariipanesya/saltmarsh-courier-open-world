@@ -43,10 +43,14 @@ function block(cx, cy, n, seed){
 }
 block(1180,1180,9,1); block(430,1420,7,2); block(1750,980,8,3);
 block(760,520,6,4);  block(2250,1520,5,5); block(2380,470,4,6);
+// Keep the river and bridge deck clear: no house stands in the water.
+for(let i=BUILDINGS.length-1;i>=0;i--)
+  if(BUILDINGS[i].x>1492 && BUILDINGS[i].x<1818) BUILDINGS.splice(i,1);
 
 export const TREES = [];
 for(let i=0;i<150;i++){
   const x = 180 + ((i*173)%2440), y = 170 + ((i*289)%1560);
+  if(x>1538 && x<1772) continue; // river corridor stays open water
   TREES.push({x, y, s: 0.8 + (i%5)*0.14, pine: i%3===0});
 }
 

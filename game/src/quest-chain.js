@@ -2,16 +2,16 @@
 // Harbor -> Lighthouse -> Orchard Farm -> Old Station -> Pine Shrine.
 export const QUESTS = [
   { from:'harbor',    to:'lighthouse', item:'Lantern oil',   giver:'Mara the ferryman',
-    receiver:'Keeper Bram', reward:40,
+    receiver:'Keeper Bram', reward:40, kg:4, handling:'FRAGILE', fromName:'Mara', toName:'Keeper Bram',
     line:'The lamp is thirsty. Ride the coast road, mind the bridge.' },
   { from:'lighthouse',to:'farm',       item:'Storm warning', giver:'Keeper Bram',
-    receiver:'Farmer June', reward:35,
+    receiver:'Farmer June', reward:35, kg:1, handling:'URGENT', fromName:'Keeper Bram', toName:'Farmer June',
     line:'Storm by dusk. Warn June before the orchard floods.' },
   { from:'farm',      to:'station',    item:'Crate of plums',giver:'Farmer June',
-    receiver:'Conductor Ivo', reward:45,
+    receiver:'Conductor Ivo', reward:45, kg:12, handling:'KEEP UPRIGHT', fromName:'Farmer June', toName:'Conductor Ivo',
     line:'Plums for the night train. Do not bruise a single one.' },
   { from:'station',   to:'shrine',     item:'Brass bell',    giver:'Conductor Ivo',
-    receiver:'Sister Pine', reward:60,
+    receiver:'Sister Pine', reward:60, kg:18, handling:'HEAVY', fromName:'Conductor Ivo', toName:'Sister Pine',
     line:'The shrine bell, at last. Ring it when you arrive.' },
 ];
 
